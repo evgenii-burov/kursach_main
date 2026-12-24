@@ -20,6 +20,8 @@ ARM64/
 [Oo]bj/
 [Bb]uild/
 out/
+Output/
+Input/generated_mesh.txt
 
 # Объектные файлы
 *.obj
