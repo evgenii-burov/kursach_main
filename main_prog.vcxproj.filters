@@ -19,4 +19,100 @@
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Math" />
+    <Filter Include="FEM" />
+    <Filter Include="Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Math\Matrix.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+    <ClCompile Include="FEM\Basis.cpp">
+      <Filter>FEM</Filter>
+    </ClCompile>
+    <ClCompile Include="FEM\Mesh.cpp">
+      <Filter>FEM</Filter>
+    </ClCompile>
+    <ClCompile Include="Tests\Test.cpp">
+      <Filter>Tests</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Math\Matrix.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClInclude Include="FEM\Basis.h">
+      <Filter>FEM</Filter>
+    </ClInclude>
+    <ClInclude Include="FEM\Mesh.h">
+      <Filter>FEM</Filter>
+    </ClInclude>
+    <ClInclude Include="Tests\Test.h">
+      <Filter>Tests</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Solvers" />
+    <Filter Include="Problem" />
+    <Filter Include="Input" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Solvers\GaussSeidel.cpp">
+      <Filter>Solvers</Filter>
+    </ClCompile>
+    <ClCompile Include="Problem\Problem.cpp">
+      <Filter>Problem</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Solvers\GaussSeidel.h">
+      <Filter>Solvers</Filter>
+    </ClInclude>
+    <ClInclude Include="Problem\BoundaryCondition.h">
+      <Filter>Problem</Filter>
+    </ClInclude>
+    <ClInclude Include="Problem\Problem.h">
+      <Filter>Problem</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Input\config_cubic.txt">
+      <Filter>Input</Filter>
+    </None>
+    <None Include="Input\config.txt">
+      <Filter>Input</Filter>
+    </None>
+    <None Include="Input\mesh.txt">
+      <Filter>Input</Filter>
+    </None>
+    <None Include="Input\problem.txt">
+      <Filter>Input</Filter>
+    </None>
+    <None Include="Input\cubic.txt">
+      <Filter>Input</Filter>
+    </None>
+    <None Include="Input\log.txt">
+      <Filter>Input</Filter>
+    </None>
+    <None Include="Input\log_lambda.txt">
+      <Filter>Input</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Math\ProfileMatrix.h">
+      <Filter>Math</Filter>
+    </ClInclude>
+    <ClCompile Include="Math\ProfileMatrix.cpp">
+      <Filter>Math</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="FEM\FEM.h">
+      <Filter>FEM</Filter>
+    </ClInclude>
+    <ClCompile Include="FEM\FEM.cpp">
+      <Filter>FEM</Filter>
+    </ClCompile>
+  </ItemGroup>
 </Project>
