@@ -11,18 +11,25 @@ int main(int argc, char* argv[])
 {
     try
     {
-        const std::string mode = argc > 1 ? argv[1] : "--solve";
-        if (mode == "--test" && argc == 2)
+        if (argc > 3 || (argc > 1 && std::string(argv[1]).starts_with("--")))
+            throw std::invalid_argument("Set the mode in the config file. Usage: main_prog [config [problem]]");
+
+        const std::string configPath = argc > 1 ? argv[1] : "Input/config.txt";
+        std::ifstream config(configPath);
+        if (!config)
+            throw std::runtime_error("Cannot open " + configPath);
+
+        std::string mode;
+        if (!(config >> mode) || (mode != "solve" && mode != "test" && mode != "study"))
+            throw std::invalid_argument("Expected solve, test or study at the start of " + configPath);
+        if (mode != "solve" && argc > 2)
+            throw std::invalid_argument("A problem file is only used in solve mode");
+        if (mode == "test")
         {
             Test::run();
             return 0;
         }
-        const bool study = mode == "--study";
-        if ((!study && mode != "--solve") || argc > (study ? 3 : 4))
-            throw std::invalid_argument("Usage: main_prog [--test | --solve [config [problem]] | --study [config]]");
 
-        const std::string configPath = argc > 2 ? argv[2] : "Input/config.txt";
-        std::ifstream config(configPath);
         int p, m = 0, maxIterations;
         double a = 0, b = 0, rho = 1, eps;
         std::string meshMode;
@@ -44,7 +51,7 @@ int main(int argc, char* argv[])
         GaussSeidel solver(eps, maxIterations);
         std::filesystem::create_directories("Output");
         std::cout << std::setprecision(10);
-        if (study)
+        if (mode == "study")
         {
             std::ofstream results("Output/results.csv");
             results.exceptions(std::ios::badbit | std::ios::failbit);
@@ -55,7 +62,7 @@ int main(int argc, char* argv[])
         }
 
         Problem problem;
-        problem.load(argc > 3 ? argv[3] : "Input/problem.txt");
+        problem.load(argc > 2 ? argv[2] : "Input/problem.txt");
         Mesh mesh;
         if (meshMode == "generate")
         {

@@ -1,3 +1,4 @@
+solve
 3
 generate 1 2 4 1.2
 1e-13 250000
