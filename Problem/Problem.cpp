@@ -82,6 +82,9 @@ double Problem::f(double r) const
 {
     if (fId == "zero") return 0;
     if (fId == "minusTwo") return -2;
+    if (fId == "minusFour") return -4;
+    if (fId == "minusNineR") return -9 * r;
+    if (fId == "minus16Square") return -16 * r * r;
     if (fId == "cubic") return (2 * r - 12) * r * r;
     if (fId == "minusInvSquare") return -1 / (r * r);
     throw std::invalid_argument("Unknown f: " + fId);
@@ -89,8 +92,11 @@ double Problem::f(double r) const
 
 double Problem::exact(double r) const
 {
+    if (exactId == "one") return 1;
     if (exactId == "r") return r;
+    if (exactId == "square") return r * r;
     if (exactId == "cube") return r * r * r;
+    if (exactId == "fourth") return r * r * r * r;
     if (exactId == "log") return std::log(r);
     if (exactId == "zero") return 0;
     throw std::invalid_argument("Unavailable exact solution: " + exactId);

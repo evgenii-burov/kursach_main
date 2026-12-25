@@ -53,12 +53,19 @@ int main(int argc, char* argv[])
         std::cout << std::setprecision(10);
         if (mode == "study")
         {
+            std::ofstream polynomials("Output/polynomials.csv");
+            polynomials.exceptions(std::ios::badbit | std::ios::failbit);
+            const bool polynomialsConverged = Test::studyPolynomials(solver, polynomials);
+            polynomials.close();
+            std::cout << "Polynomial study: Output/polynomials.csv"
+                      << (polynomialsConverged ? "\n" : " (iteration limit reached)\n");
+
             std::ofstream results("Output/results.csv");
             results.exceptions(std::ios::badbit | std::ios::failbit);
             Test::writeHeader(results);
             const bool converged = Test::study(solver, results);
             results.close();
-            return converged ? 0 : 2;
+            return polynomialsConverged && converged ? 0 : 2;
         }
 
         Problem problem;
@@ -90,16 +97,19 @@ int main(int argc, char* argv[])
         if (!converged)
         {
             std::cerr << "Iteration limit reached. Saved the last approximation.\n";
+            std::cin.get();
             return 2;
         }
         if (problem.hasExact())
             std::cout << "L2=" << error << " max_error=" << Test::calculateMaxError(fem) << '\n';
         std::cout << "Converged. See Output/solution.txt and Output/solve.csv\n";
+        std::cin.get();
         return 0;
     }
     catch (const std::exception& e)
     {
         std::cerr << "Error: " << e.what() << '\n';
+        std::cin.get();
         return 1;
     }
 }

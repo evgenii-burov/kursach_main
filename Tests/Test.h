@@ -14,6 +14,7 @@ public:
     static double saveResults(std::ostream& out, const FEM& fem, const std::string& scenario,
                               bool hasExact, double previousH = 0, double previousError = 0);
     static bool study(const GaussSeidel& solver, std::ostream& out);
+    static bool studyPolynomials(const GaussSeidel& solver, std::ostream& out);
 
 private:
     static void testMatrix();

@@ -1,6 +1,7 @@
 #include "Test.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -11,6 +12,16 @@
 
 namespace
 {
+    // Для u = r^k и lambda = 1 имеем f = -k^2 r^(k-2).
+    // При k = 1 берём lambda = r, чтобы правая часть была постоянной.
+    constexpr std::array polynomialProblems{
+        "one zero zero one type1 1 type1 1",
+        "r zero minusTwo r type1 1 type1 2",
+        "one zero minusFour square type1 1 type1 4",
+        "one zero minusNineR cube type1 1 type1 8",
+        "one zero minus16Square fourth type1 1 type1 16"
+    };
+
     Problem makeProblem(const std::string& data)
     {
         std::istringstream input(data);
@@ -189,8 +200,31 @@ void Test::testAssembly()
 void Test::testPolynomial()
 {
     Mesh mesh;
-    mesh.generate(1, 2, 4, 1.2);
+    mesh.generate(1, 2, 4);
     GaussSeidel solver(1e-14, 100000);
+    for (int k = 0; k < int(polynomialProblems.size()); ++k)
+        for (int p : {1, 3})
+        {
+            FEM fem(mesh, p, makeProblem(polynomialProblems[k]), solver);
+            check(fem.run(), "Polynomial solution convergence");
+            const double error = calculateL2Error(fem);
+            if (k <= p)
+            {
+                near(error, 0, "Polynomial reproduction inside elements", 1e-10);
+                near(calculateMaxError(fem), 0, "Polynomial reproduction at nodes", 1e-10);
+            }
+            else
+                check(error > 1e-8, "Missing error above the basis degree");
+
+            if (k == 2 && p == 1)
+            {
+                near(calculateMaxError(fem), 0, "Quadratic solution at linear nodes", 1e-10);
+                near(fem.getValue(1.125) - fem.getExact(1.125), 1.0 / 64,
+                     "Quadratic error at the first midpoint", 1e-10);
+            }
+        }
+
+    mesh.generate(1, 2, 4, 1.2);
     for (int p : {1, 3})
     {
         FEM fem(mesh, p, makeProblem("r zero minusTwo r type1 1 type2 2"), solver);
@@ -359,6 +393,22 @@ double Test::saveResults(std::ostream& out, const FEM& fem, const std::string& s
     out << ',' << solver.getIterations() << ',' << solver.getResidual() << ','
         << (solver.isConverged() ? "converged" : "limit") << ',' << fem.isNormalized() << '\n';
     return error;
+}
+
+bool Test::studyPolynomials(const GaussSeidel& solver, std::ostream& out)
+{
+    Mesh mesh;
+    mesh.generate(1, 2, 4);
+    bool converged = true;
+    writeHeader(out);
+    for (int k = 0; k < int(polynomialProblems.size()); ++k)
+        for (int p : {1, 3})
+        {
+            FEM fem(mesh, p, makeProblem(polynomialProblems[k]), solver);
+            if (!fem.run()) converged = false;
+            saveResults(out, fem, "r^" + std::to_string(k), true);
+        }
+    return converged;
 }
 
 bool Test::study(const GaussSeidel& solver, std::ostream& out)
